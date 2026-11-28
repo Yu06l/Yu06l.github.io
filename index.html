@@ -8,38 +8,77 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg: #f8fafc;
-      --bg-elevated: #ffffff;
-      --bg-subtle: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: rgba(37, 99, 235, 0.1);
-      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
-      --nav-bg: rgba(248, 250, 252, 0.8);
-      --radius: 16px;
-      --max-width: 1040px;
+      --bg: #f6f0e4;
+      --bg-elevated: #fffcf5;
+      --bg-subtle: #eef0e0;
+      --text: #2f3a2c;
+      --text-muted: #6b6d5a;
+      --border: #e4dcc8;
+      --accent: #5a7d4f;
+      --accent-hover: #476a3d;
+      --accent-soft: rgba(90, 125, 79, 0.12);
+      --warm: #c4834f;
+      --warm-soft: rgba(196, 131, 79, 0.14);
+      --highlight: rgba(244, 196, 120, 0.45);
+      --leaf: #8fae74;
+      --glow-1: rgba(214, 150, 92, 0.16);
+      --glow-2: rgba(122, 160, 100, 0.18);
+      --shadow: 0 16px 36px -18px rgba(84, 64, 36, 0.28);
+      --nav-bg: rgba(246, 240, 228, 0.82);
+      --radius: 22px;
+      --max-width: 1060px;
+
+      /* hero scene */
+      --sky: #f7e6c4;
+      --sun: #f5bd62;
+      --cloud: #fffaf0;
+      --hill-far: #cbd9b1;
+      --hill-mid: #a7c18b;
+      --hill-near: #83a66c;
+      --pine: #5a8250;
+      --pine-dark: #3f663b;
+      --wood: #b97c50;
+      --roof: #8a4f36;
+      --window: #ffd889;
+      --trail: #ead5a6;
     }
 
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --bg-elevated: #111827;
-      --bg-subtle: #1e293b;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #1e293b;
-      --accent: #60a5fa;
-      --accent-hover: #93c5fd;
-      --accent-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
-      --nav-bg: rgba(11, 17, 32, 0.8);
+      --bg: #131a14;
+      --bg-elevated: #1b241b;
+      --bg-subtle: #222e21;
+      --text: #ede6d4;
+      --text-muted: #a9ab95;
+      --border: #2c3a2b;
+      --accent: #9dc68b;
+      --accent-hover: #b6d8a6;
+      --accent-soft: rgba(157, 198, 139, 0.13);
+      --warm: #e2a877;
+      --warm-soft: rgba(226, 168, 119, 0.12);
+      --highlight: rgba(226, 168, 119, 0.3);
+      --leaf: #5f8656;
+      --glow-1: rgba(226, 168, 119, 0.07);
+      --glow-2: rgba(157, 198, 139, 0.06);
+      --shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.6);
+      --nav-bg: rgba(19, 26, 20, 0.82);
+
+      --sky: #1e2d2b;
+      --sun: #f2e3b5;
+      --cloud: #34443f;
+      --hill-far: #2a3d30;
+      --hill-mid: #223428;
+      --hill-near: #1b2b1f;
+      --pine: #17281b;
+      --pine-dark: #101e13;
+      --wood: #5f4431;
+      --roof: #4a2f24;
+      --window: #ffc565;
+      --trail: #3b3a2b;
     }
 
     * {
@@ -53,12 +92,18 @@
     }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 0%, var(--glow-1), transparent 42%),
+        radial-gradient(circle at 92% 18%, var(--glow-2), transparent 38%),
+        radial-gradient(circle at 50% 100%, var(--glow-2), transparent 45%);
+      background-attachment: fixed;
       color: var(--text);
-      line-height: 1.65;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      line-height: 1.7;
+      transition: background-color 0.3s ease, color 0.3s ease;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a {
@@ -66,11 +111,57 @@
       text-decoration: none;
     }
 
+    code {
+      font-size: 0.9em;
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
     .container {
       width: 100%;
       max-width: var(--max-width);
       margin: 0 auto;
       padding: 0 1.5rem;
+    }
+
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Drifting leaves */
+    .leaves {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .leaf {
+      position: absolute;
+      top: -40px;
+      width: 22px;
+      height: 22px;
+      color: var(--leaf);
+      opacity: 0.5;
+      animation: leafFall linear infinite;
+    }
+
+    .leaf svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes leafFall {
+      0% { transform: translate(0, -40px) rotate(0deg); }
+      25% { transform: translate(40px, 25vh) rotate(90deg); }
+      50% { transform: translate(-10px, 52vh) rotate(180deg); }
+      75% { transform: translate(50px, 78vh) rotate(270deg); }
+      100% { transform: translate(0, 108vh) rotate(360deg); }
     }
 
     /* Navigation */
@@ -81,49 +172,71 @@
       background: var(--nav-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px dashed var(--border);
     }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
+      height: 70px;
     }
 
     .logo {
-      font-family: "Space Grotesk", sans-serif;
+      font-family: "Fraunces", Georgia, serif;
       font-weight: 700;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
+      font-size: 1.3rem;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
     }
 
-    .logo-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      display: inline-block;
+    .logo-leaf {
+      width: 26px;
+      height: 26px;
+      color: var(--accent);
+      transition: transform 0.4s ease;
+    }
+
+    .logo:hover .logo-leaf {
+      transform: rotate(-18deg) scale(1.1);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.75rem;
+      gap: 0.4rem;
     }
 
     .nav-links a {
-      font-size: 0.94rem;
-      font-weight: 500;
+      font-size: 0.95rem;
+      font-weight: 600;
       color: var(--text-muted);
-      transition: color 0.2s ease;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      transition: color 0.2s ease, background-color 0.2s ease;
     }
 
     .nav-links a:hover {
-      color: var(--text);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .nav-links a.nav-game {
+      color: var(--warm);
+      background: var(--warm-soft);
+    }
+
+    .nav-links a.nav-game::before {
+      content: "\2726";
+      margin-right: 0.3rem;
+      display: inline-block;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
     }
 
     .nav-actions {
@@ -133,9 +246,9 @@
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
       color: var(--text);
@@ -143,12 +256,12 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.15s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .icon-btn:hover {
       border-color: var(--accent);
-      transform: translateY(-1px);
+      transform: rotate(-12deg);
     }
 
     .menu-btn {
@@ -157,80 +270,143 @@
 
     /* Hero */
     .hero {
-      padding: 5.5rem 0 4.5rem;
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 3rem;
+      align-items: center;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.85rem;
+      gap: 0.45rem;
+      padding: 0.4rem 0.95rem;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1.5rem;
-    }
-
-    .badge-pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 1.4rem;
     }
 
     .hero h1 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.4rem, 5.2vw, 3.7rem);
+      font-weight: 600;
       line-height: 1.12;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.015em;
       margin-bottom: 1.25rem;
-      max-width: 16ch;
     }
 
     .hero h1 span {
       color: var(--accent);
+      background: linear-gradient(transparent 64%, var(--highlight) 64%);
+      padding: 0 0.1em;
     }
 
     .hero p {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: var(--text-muted);
-      max-width: 58ch;
+      max-width: 52ch;
       margin-bottom: 2rem;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.9rem;
+      gap: 0.8rem;
       align-items: center;
     }
+
+    .hero-art {
+      position: relative;
+    }
+
+    .hero-art svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      border: 6px solid var(--bg-elevated);
+      transform: rotate(1.5deg);
+      transition: transform 0.4s ease;
+    }
+
+    .hero-art:hover svg {
+      transform: rotate(0deg) scale(1.01);
+    }
+
+    .hero-art::after {
+      content: "a little cabin in the woods";
+      position: absolute;
+      bottom: -1.1rem;
+      left: 1.5rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      transform: rotate(-2deg);
+    }
+
+    .smoke {
+      animation: smokeRise 4s ease-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .smoke:nth-child(2) { animation-delay: 1.3s; }
+    .smoke:nth-child(3) { animation-delay: 2.6s; }
+
+    @keyframes smokeRise {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+      20% { opacity: 0.7; }
+      100% { transform: translate(14px, -46px) scale(1.6); opacity: 0; }
+    }
+
+    .scene-fly {
+      animation: twinkle 3s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .scene-fly:nth-child(2n) { animation-delay: 0.8s; }
+    .scene-fly:nth-child(3n) { animation-delay: 1.6s; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.78rem 1.35rem;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      padding: 0.8rem 1.45rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.97rem;
+      font-weight: 700;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      border: 1.5px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #ffffff;
+      color: #fffcf5;
+      box-shadow: 0 8px 20px -10px var(--accent);
     }
 
     [data-theme="dark"] .btn-primary {
-      color: #0b1120;
+      color: #131a14;
     }
 
     .btn-primary:hover {
@@ -245,16 +421,17 @@
 
     .btn-secondary:hover {
       border-color: var(--accent);
+      color: var(--accent);
     }
 
     /* Sections */
     section {
-      padding: 4rem 0;
+      padding: 3.75rem 0;
     }
 
     .section-header {
       display: flex;
-      align-items: baseline;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 1rem;
       margin-bottom: 2rem;
@@ -262,14 +439,52 @@
     }
 
     .section-title {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.75rem;
-      letter-spacing: -0.02em;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      position: relative;
+      padding-bottom: 0.35rem;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      background: var(--accent);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20C4 10 10 4 21 3c-1 11-7 17-17 17z'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20C4 10 10 4 21 3c-1 11-7 17-17 17z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 2.2rem;
+      right: 0;
+      bottom: 0;
+      height: 8px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4 T30 4 T40 4' fill='none' stroke='%23c4834f' stroke-width='2' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") repeat-x;
+      background-size: 40px 8px;
     }
 
     .section-subtitle {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.97rem;
+      font-style: italic;
+      font-family: "Fraunces", Georgia, serif;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      box-shadow: var(--shadow);
+      position: relative;
     }
 
     /* About */
@@ -279,12 +494,16 @@
       gap: 1.5rem;
     }
 
-    .card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      box-shadow: var(--shadow);
+    .about-text::before {
+      content: "\201C";
+      position: absolute;
+      top: -0.6rem;
+      right: 1.4rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--warm);
+      opacity: 0.25;
     }
 
     .about-text p + p {
@@ -304,10 +523,10 @@
 
     .meta-item {
       display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border);
+      align-items: center;
+      gap: 0.9rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px dashed var(--border);
     }
 
     .meta-item:last-child {
@@ -315,16 +534,34 @@
       padding-bottom: 0;
     }
 
+    .meta-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .meta-body {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
     .meta-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .meta-value {
-      font-weight: 500;
+      font-weight: 600;
       word-break: break-word;
     }
 
@@ -336,37 +573,52 @@
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
+      gap: 1.35rem;
     }
 
     .project-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
     .project-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
+      transform: translateY(-6px) rotate(-0.6deg);
+      border-color: var(--leaf);
+    }
+
+    .project-emoji {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      background: var(--warm-soft);
+      margin-bottom: 1rem;
     }
 
     .project-tag {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--warm);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
     }
 
     .project-card h3 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.18rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
       margin-bottom: 0.6rem;
     }
 
     .project-card p {
       color: var(--text-muted);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       margin-bottom: 1.25rem;
     }
 
@@ -378,73 +630,61 @@
     }
 
     .pill {
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 0.25rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.28rem 0.75rem;
       border-radius: 999px;
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .project-link {
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--accent);
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
+      transition: gap 0.2s ease;
     }
 
     .project-link:hover {
-      text-decoration: underline;
+      gap: 0.6rem;
     }
 
     /* Skills */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
+      gap: 1.35rem;
     }
 
     .skill-group h3 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.05rem;
-      margin-bottom: 0.9rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
-    /* Nav game link */
-    .nav-links a.nav-game {
-      font-weight: 700;
-      background: linear-gradient(90deg, #22d3ee, #a855f7, #f472b6, #22d3ee);
-      background-size: 300% 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: neonShift 4s linear infinite;
-    }
-
-    .nav-links a.nav-game:hover {
-      color: transparent;
-      filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.6));
-    }
-
-    @keyframes neonShift {
-      to { background-position: 300% 0; }
+    .skill-group .tech-row {
+      margin-bottom: 0;
     }
 
     /* Game */
     .game-card {
-      padding: 0;
+      padding: 8px;
       overflow: hidden;
-      border-color: rgba(168, 85, 247, 0.35);
-      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.08), 0 20px 60px -20px rgba(168, 85, 247, 0.45);
     }
 
     .game-stage {
       position: relative;
       aspect-ratio: 16 / 9;
-      background: #05060f;
+      background: #0d1a13;
+      border-radius: 16px;
+      overflow: hidden;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -473,8 +713,7 @@
       justify-content: space-between;
       gap: 0.5rem;
       pointer-events: none;
-      font-family: "Space Grotesk", sans-serif;
-      color: #e0e7ff;
+      color: #efe6cf;
       z-index: 2;
     }
 
@@ -485,24 +724,24 @@
     }
 
     .hud-chip {
-      padding: 0.3rem 0.7rem;
+      padding: 0.3rem 0.75rem;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(16, 30, 20, 0.6);
+      border: 1px solid rgba(214, 196, 150, 0.25);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
     }
 
     .hud-chip b {
-      color: #67e8f9;
+      color: #f6c76b;
       font-variant-numeric: tabular-nums;
     }
 
     .hud-lives {
-      color: #f472b6;
+      color: #f4a27a;
       letter-spacing: 0.1em;
     }
 
@@ -514,12 +753,12 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 0.9rem;
+      gap: 0.85rem;
       padding: 1.5rem;
-      background: radial-gradient(ellipse at center, rgba(5, 6, 15, 0.35), rgba(5, 6, 15, 0.8));
-      color: #e0e7ff;
+      background: radial-gradient(ellipse at center, rgba(10, 22, 16, 0.3), rgba(10, 22, 16, 0.78));
+      color: #efe6cf;
       z-index: 3;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.35s ease;
     }
 
     .game-overlay.hidden {
@@ -528,67 +767,42 @@
     }
 
     .game-title {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 6vw, 3.3rem);
       font-weight: 700;
-      letter-spacing: 0.08em;
       line-height: 1.1;
-      background: linear-gradient(90deg, #22d3ee, #a855f7, #f472b6, #facc15, #22d3ee);
-      background-size: 300% 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: neonShift 5s linear infinite;
-      filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.55));
+      color: #ffe2a3;
+      text-shadow: 0 0 18px rgba(255, 200, 100, 0.55), 0 0 42px rgba(255, 180, 80, 0.3);
     }
 
     .game-msg {
-      max-width: 42ch;
-      color: #c7d2fe;
+      max-width: 44ch;
+      color: #d9d3bd;
       font-size: 0.98rem;
     }
 
     .game-keys {
       font-size: 0.8rem;
-      color: #94a3b8;
+      color: #9fa88f;
     }
 
     .game-btn {
-      margin-top: 0.4rem;
-      padding: 0.8rem 1.8rem;
+      margin-top: 0.3rem;
+      padding: 0.8rem 1.9rem;
       border-radius: 999px;
       border: none;
-      font: 700 1rem "Space Grotesk", sans-serif;
-      letter-spacing: 0.06em;
-      color: #05060f;
-      background: linear-gradient(90deg, #22d3ee, #a855f7, #f472b6);
-      background-size: 200% 100%;
+      font: 800 1rem "Nunito", sans-serif;
+      letter-spacing: 0.04em;
+      color: #2b2414;
+      background: linear-gradient(135deg, #ffd98a, #f0a868);
       cursor: pointer;
-      box-shadow: 0 0 24px rgba(168, 85, 247, 0.6);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, background-position 0.4s ease;
+      box-shadow: 0 0 26px rgba(255, 196, 110, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .game-btn:hover {
       transform: translateY(-2px) scale(1.03);
-      background-position: 100% 0;
-      box-shadow: 0 0 36px rgba(244, 114, 182, 0.75);
-    }
-
-    @media (max-width: 680px) {
-      .game-stage {
-        aspect-ratio: 4 / 5;
-      }
-      .hud-chip {
-        font-size: 0.75rem;
-        padding: 0.25rem 0.55rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .nav-links a.nav-game,
-      .game-title {
-        animation: none;
-      }
+      box-shadow: 0 0 38px rgba(255, 196, 110, 0.75);
     }
 
     /* Contact */
@@ -598,12 +812,17 @@
       justify-content: space-between;
       gap: 2rem;
       flex-wrap: wrap;
+      background:
+        radial-gradient(circle at 100% 0%, var(--warm-soft), transparent 50%),
+        radial-gradient(circle at 0% 100%, var(--accent-soft), transparent 55%),
+        var(--bg-elevated);
+      padding: 2.25rem;
     }
 
     .contact-card p {
       color: var(--text-muted);
       max-width: 50ch;
-      margin-top: 0.45rem;
+      margin-top: 0.6rem;
     }
 
     .contact-actions {
@@ -614,11 +833,21 @@
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 0 2.5rem;
-      margin-top: 2rem;
+      margin-top: 3rem;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    .treeline {
+      display: block;
+      width: 100%;
+      height: 70px;
+      color: var(--accent-soft);
+    }
+
+    .footer-body {
+      background: var(--accent-soft);
+      padding: 1.5rem 0 2.25rem;
     }
 
     .footer-inner {
@@ -629,8 +858,12 @@
       flex-wrap: wrap;
     }
 
+    .footer-inner a {
+      font-weight: 700;
+    }
+
     .footer-inner a:hover {
-      color: var(--text);
+      color: var(--accent);
     }
 
     /* Toast */
@@ -638,17 +871,21 @@
       position: fixed;
       bottom: 1.5rem;
       right: 1.5rem;
-      background: var(--text);
-      color: var(--bg);
-      padding: 0.65rem 1rem;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 500;
+      background: var(--accent);
+      color: #fffcf5;
+      padding: 0.7rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transform: translateY(10px);
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 100;
+    }
+
+    [data-theme="dark"] .toast {
+      color: #131a14;
     }
 
     .toast.show {
@@ -659,8 +896,8 @@
     /* Reveal animation */
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
     .reveal.visible {
@@ -677,27 +914,39 @@
         transform: none;
         transition: none;
       }
+      .leaves {
+        display: none;
+      }
+      .smoke,
+      .scene-fly,
+      .nav-links a.nav-game::before {
+        animation: none;
+      }
     }
 
     @media (max-width: 860px) {
+      .hero-grid,
       .about-grid,
       .projects-grid,
       .skills-grid {
         grid-template-columns: 1fr;
       }
+      .hero-art {
+        max-width: 480px;
+      }
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .nav-links {
         display: none;
         position: absolute;
-        top: 68px;
+        top: 70px;
         left: 0;
         right: 0;
         flex-direction: column;
         align-items: flex-start;
-        padding: 1rem 1.5rem 1.25rem;
-        gap: 0.9rem;
+        padding: 1rem 1.25rem 1.25rem;
+        gap: 0.35rem;
         background: var(--bg-elevated);
         border-bottom: 1px solid var(--border);
       }
@@ -711,16 +960,37 @@
       }
 
       .hero {
-        padding: 4rem 0 3rem;
+        padding: 3rem 0 2.5rem;
+      }
+
+      .game-stage {
+        aspect-ratio: 4 / 5;
+      }
+
+      .hud-chip {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.55rem;
       }
     }
   </style>
 </head>
 <body>
+  <div class="leaves" aria-hidden="true">
+    <span class="leaf" style="left: 6%; animation-duration: 22s; animation-delay: -3s;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 20C4 10 10 4 21 3c-1 11-7 17-17 17z"/></svg></span>
+    <span class="leaf" style="left: 22%; animation-duration: 28s; animation-delay: -14s; width: 16px; height: 16px;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 20C4 10 10 4 21 3c-1 11-7 17-17 17z"/></svg></span>
+    <span class="leaf" style="left: 41%; animation-duration: 25s; animation-delay: -8s; color: var(--warm); opacity: 0.35;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 20C4 10 10 4 21 3c-1 11-7 17-17 17z"/></svg></span>
+    <span class="leaf" style="left: 63%; animation-duration: 30s; animation-delay: -20s; width: 18px; height: 18px;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 20C4 10 10 4 21 3c-1 11-7 17-17 17z"/></svg></span>
+    <span class="leaf" style="left: 80%; animation-duration: 24s; animation-delay: -5s;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 20C4 10 10 4 21 3c-1 11-7 17-17 17z"/></svg></span>
+    <span class="leaf" style="left: 93%; animation-duration: 33s; animation-delay: -17s; color: var(--warm); opacity: 0.3; width: 15px; height: 15px;"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 20C4 10 10 4 21 3c-1 11-7 17-17 17z"/></svg></span>
+  </div>
+
   <header>
     <div class="container nav-inner">
       <a href="#top" class="logo">
-        <span class="logo-dot" aria-hidden="true"></span>
+        <svg class="logo-leaf" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 20C4 10 10 4 21 3c-1 11-7 17-17 17z" fill="currentColor" opacity="0.9" />
+          <path d="M4 20L14 10" stroke="var(--bg-elevated)" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
         <span>Yu06l</span>
       </a>
 
@@ -751,21 +1021,113 @@
 
   <main id="top" class="container">
     <section class="hero reveal">
-      <div class="badge">
-        <span class="badge-pulse" aria-hidden="true"></span>
-        <span>Personal Portfolio &amp; Digital Space</span>
-      </div>
-      <h1>Hi, I'm <span>Yu06l</span>.</h1>
-      <p>
-        Welcome to my corner of the web. I enjoy building clean, practical software,
-        exploring web development, and turning ideas into thoughtful digital products.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">Explore Projects</a>
-        <a href="https://github.com/Yu06l" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          GitHub Profile
-        </a>
-        <a href="#contact" class="btn btn-secondary">Contact Me</a>
+      <div class="hero-grid">
+        <div>
+          <div class="badge">
+            <span aria-hidden="true">&#127807;</span>
+            <span>Personal Portfolio &amp; Cozy Corner</span>
+          </div>
+          <h1>Hi, I'm <span>Yu06l</span>.</h1>
+          <p>
+            Welcome to my little corner of the woods. I enjoy building clean, practical software,
+            exploring web development, and slowly growing ideas into thoughtful digital products.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="https://github.com/Yu06l" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              GitHub Profile
+            </a>
+            <a href="#contact" class="btn btn-secondary">Say Hello</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 440 360" role="img">
+            <defs>
+              <clipPath id="sceneClip"><rect width="440" height="360" rx="26" /></clipPath>
+            </defs>
+            <g clip-path="url(#sceneClip)">
+              <rect width="440" height="360" fill="var(--sky)" />
+              <circle cx="340" cy="82" r="50" fill="var(--sun)" opacity="0.3" />
+              <circle cx="340" cy="82" r="31" fill="var(--sun)" />
+              <g fill="var(--cloud)" opacity="0.9">
+                <ellipse cx="108" cy="80" rx="40" ry="13" />
+                <ellipse cx="132" cy="70" rx="25" ry="14" />
+                <ellipse cx="252" cy="112" rx="30" ry="9" />
+                <ellipse cx="268" cy="105" rx="16" ry="9" />
+              </g>
+
+              <path d="M0 212 Q 80 165 170 196 T 330 182 T 440 192 V360 H0Z" fill="var(--hill-far)" />
+              <g fill="var(--pine)">
+                <polygon points="62,158 44,214 80,214" />
+                <polygon points="92,176 78,220 106,220" />
+                <polygon points="128,182 116,214 140,214" />
+                <polygon points="372,150 350,212 394,212" />
+                <polygon points="404,170 388,214 420,214" />
+              </g>
+
+              <path d="M0 252 Q 110 208 220 240 T 440 232 V360 H0Z" fill="var(--hill-mid)" />
+
+              <!-- cabin -->
+              <circle cx="218" cy="234" r="30" fill="var(--window)" opacity="0.22" />
+              <polygon points="180,214 240,174 300,214" fill="var(--roof)" />
+              <rect x="262" y="180" width="12" height="24" fill="var(--roof)" />
+              <g fill="var(--cloud)">
+                <circle class="smoke" cx="268" cy="170" r="6" />
+                <circle class="smoke" cx="268" cy="170" r="6" />
+                <circle class="smoke" cx="268" cy="170" r="6" />
+              </g>
+              <rect x="192" y="211" width="96" height="56" rx="3" fill="var(--wood)" />
+              <g stroke="var(--roof)" stroke-width="1.2" opacity="0.35">
+                <line x1="192" y1="225" x2="288" y2="225" />
+                <line x1="192" y1="239" x2="288" y2="239" />
+                <line x1="192" y1="253" x2="288" y2="253" />
+              </g>
+              <rect x="205" y="223" width="26" height="22" rx="4" fill="var(--window)" />
+              <line x1="218" y1="223" x2="218" y2="245" stroke="var(--wood)" stroke-width="2" />
+              <line x1="205" y1="234" x2="231" y2="234" stroke="var(--wood)" stroke-width="2" />
+              <rect x="248" y="233" width="22" height="34" rx="10" fill="var(--roof)" />
+              <circle cx="264" cy="251" r="1.8" fill="var(--window)" />
+
+              <path d="M0 292 Q 120 256 240 280 T 440 272 V360 H0Z" fill="var(--hill-near)" />
+              <path d="M247 267 Q 232 300 252 360 L 300 360 Q 266 300 268 267Z" fill="var(--trail)" opacity="0.85" />
+
+              <g fill="var(--pine-dark)">
+                <rect x="36" y="290" width="8" height="22" />
+                <polygon points="40,202 8,300 72,300" />
+                <polygon points="40,168 18,244 62,244" />
+                <rect x="401" y="284" width="8" height="24" />
+                <polygon points="405,188 372,296 438,296" />
+                <polygon points="405,156 382,232 428,232" />
+              </g>
+
+              <!-- mushrooms -->
+              <rect x="146" y="304" width="7" height="11" rx="2" fill="#f3e6cf" />
+              <path d="M139 306 Q 149.5 288 160 306Z" fill="#d6644a" />
+              <circle cx="146" cy="300" r="1.6" fill="#fff4e4" />
+              <circle cx="153" cy="297" r="1.3" fill="#fff4e4" />
+              <rect x="164" y="309" width="5" height="7" rx="2" fill="#f3e6cf" />
+              <path d="M159 311 Q 166.5 299 174 311Z" fill="#d6644a" />
+
+              <!-- flowers -->
+              <g fill="#f4d27a">
+                <circle cx="320" cy="312" r="3" />
+                <circle cx="336" cy="320" r="2.5" />
+                <circle cx="100" cy="330" r="2.5" />
+              </g>
+
+              <!-- fireflies -->
+              <g fill="#ffe58a">
+                <circle class="scene-fly" cx="120" cy="250" r="2.2" />
+                <circle class="scene-fly" cx="310" cy="236" r="2" />
+                <circle class="scene-fly" cx="350" cy="268" r="2.4" />
+                <circle class="scene-fly" cx="168" cy="276" r="1.8" />
+                <circle class="scene-fly" cx="86" cy="232" r="2" />
+                <circle class="scene-fly" cx="298" cy="294" r="1.8" />
+              </g>
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -789,21 +1151,28 @@
         <div class="card">
           <ul class="meta-list">
             <li class="meta-item">
-              <span class="meta-label">Handle</span>
-              <span class="meta-value">@Yu06l</span>
-            </li>
-            <li class="meta-item">
-              <span class="meta-label">GitHub</span>
-              <span class="meta-value">
-                <a href="https://github.com/Yu06l" target="_blank" rel="noopener noreferrer">
-                  github.com/Yu06l
-                </a>
+              <span class="meta-icon" aria-hidden="true">&#127793;</span>
+              <span class="meta-body">
+                <span class="meta-label">Handle</span>
+                <span class="meta-value">@Yu06l</span>
               </span>
             </li>
             <li class="meta-item">
-              <span class="meta-label">Email</span>
-              <span class="meta-value">
-                <a href="mailto:xingyu0430@gmail.com">xingyu0430@gmail.com</a>
+              <span class="meta-icon" aria-hidden="true">&#127795;</span>
+              <span class="meta-body">
+                <span class="meta-label">GitHub</span>
+                <span class="meta-value">
+                  <a href="https://github.com/Yu06l" target="_blank" rel="noopener noreferrer">github.com/Yu06l</a>
+                </span>
+              </span>
+            </li>
+            <li class="meta-item">
+              <span class="meta-icon" aria-hidden="true">&#128140;</span>
+              <span class="meta-body">
+                <span class="meta-label">Email</span>
+                <span class="meta-value">
+                  <a href="mailto:xingyu0430@gmail.com">xingyu0430@gmail.com</a>
+                </span>
               </span>
             </li>
           </ul>
@@ -822,6 +1191,7 @@
       <div class="projects-grid">
         <article class="card project-card">
           <div>
+            <div class="project-emoji" aria-hidden="true">&#127807;</div>
             <div class="project-tag">Web Application</div>
             <h3>Project Showcase 01</h3>
             <p>
@@ -843,6 +1213,7 @@
 
         <article class="card project-card">
           <div>
+            <div class="project-emoji" aria-hidden="true">&#129717;</div>
             <div class="project-tag">System Design</div>
             <h3>Project Showcase 02</h3>
             <p>
@@ -864,6 +1235,7 @@
 
         <article class="card project-card">
           <div>
+            <div class="project-emoji" aria-hidden="true">&#127812;</div>
             <div class="project-tag">Experiment</div>
             <h3>Project Showcase 03</h3>
             <p>
@@ -887,11 +1259,11 @@
     <section id="skills" class="reveal">
       <div class="section-header">
         <h2 class="section-title">Skills &amp; Tools</h2>
-        <span class="section-subtitle">Technologies I work with</span>
+        <span class="section-subtitle">Things growing in my garden</span>
       </div>
       <div class="skills-grid">
         <div class="card skill-group">
-          <h3>Frontend</h3>
+          <h3><span aria-hidden="true">&#127793;</span> Frontend</h3>
           <div class="tech-row">
             <span class="pill">HTML5</span>
             <span class="pill">CSS3</span>
@@ -900,7 +1272,7 @@
           </div>
         </div>
         <div class="card skill-group">
-          <h3>Backend &amp; Core</h3>
+          <h3><span aria-hidden="true">&#127795;</span> Backend &amp; Core</h3>
           <div class="tech-row">
             <span class="pill">C++</span>
             <span class="pill">Python</span>
@@ -909,7 +1281,7 @@
           </div>
         </div>
         <div class="card skill-group">
-          <h3>Workflow</h3>
+          <h3><span aria-hidden="true">&#129530;</span> Workflow</h3>
           <div class="tech-row">
             <span class="pill">Git &amp; GitHub</span>
             <span class="pill">GitHub Pages</span>
@@ -922,12 +1294,12 @@
 
     <section id="game" class="reveal">
       <div class="section-header">
-        <h2 class="section-title">Neon Orbit</h2>
-        <span class="section-subtitle">A tiny arcade break: catch the stars, dodge the comets</span>
+        <h2 class="section-title">Firefly Grove</h2>
+        <span class="section-subtitle">A tiny evening game: gather fireflies, dodge the thorny leaves</span>
       </div>
       <div class="card game-card">
         <div id="gameStage" class="game-stage">
-          <canvas id="gameCanvas" aria-label="Neon Orbit mini game"></canvas>
+          <canvas id="gameCanvas" aria-label="Firefly Grove mini game"></canvas>
           <div class="game-hud" aria-hidden="true">
             <div class="hud-group">
               <span class="hud-chip">Score <b id="hudScore">0</b></span>
@@ -939,12 +1311,12 @@
             </div>
           </div>
           <div id="gameOverlay" class="game-overlay">
-            <div id="gameTitle" class="game-title">NEON ORBIT</div>
+            <div id="gameTitle" class="game-title">Firefly Grove</div>
             <p id="gameMsg" class="game-msg">
-              Guide your glowing orb to catch stars and build up your combo. Dodge the comets,
-              and grab the golden nova to clear the whole screen.
+              Carry your little lantern through the night forest. Gather fireflies to build a combo,
+              dodge the whirling thorn leaves, and catch the moon bloom to calm the wind.
             </p>
-            <button id="gameStartBtn" type="button" class="game-btn">START GAME</button>
+            <button id="gameStartBtn" type="button" class="game-btn">Start Wandering</button>
             <span class="game-keys">Mouse / touch to move &middot; Arrow keys or WASD &middot; P to pause</span>
           </div>
         </div>
@@ -956,8 +1328,8 @@
         <div>
           <h2 class="section-title">Get in Touch</h2>
           <p>
-            Have a question, project idea, or just want to say hello? Feel free to reach out by
-            email or connect on GitHub.
+            Have a question, project idea, or just want to say hello? Pull up a chair by the fire
+            and drop me a note by email, or connect on GitHub.
           </p>
         </div>
         <div class="contact-actions">
@@ -969,9 +1341,14 @@
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span>&copy; <span id="year"></span> Yu06l. Built with HTML, CSS &amp; JavaScript.</span>
-      <a href="#top">Back to top &uarr;</a>
+    <svg class="treeline" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M0 70 V52 L30 52 L45 20 L60 52 L95 52 L115 8 L135 52 L170 52 L185 28 L200 52 L260 52 L280 14 L300 52 L340 52 L352 32 L364 52 L420 52 L442 4 L464 52 L510 52 L524 26 L538 52 L600 52 L618 16 L636 52 L690 52 L702 34 L714 52 L760 52 L782 6 L804 52 L850 52 L864 24 L878 52 L940 52 L958 12 L976 52 L1030 52 L1042 30 L1054 52 L1100 52 L1120 10 L1140 52 L1200 52 V70 Z" />
+    </svg>
+    <div class="footer-body">
+      <div class="container footer-inner">
+        <span>&copy; <span id="year"></span> Yu06l. Built with HTML, CSS, JavaScript &amp; a little forest magic.</span>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
     </div>
   </footer>
 
@@ -1007,13 +1384,14 @@
         themeIcon.innerHTML = theme === "dark" ? sunPath : moonPath;
       }
 
-      const savedTheme = localStorage.getItem("theme");
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
       const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
 
       themeToggle.addEventListener("click", function () {
         const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        localStorage.setItem("theme", nextTheme);
+        try { localStorage.setItem("theme", nextTheme); } catch (e) {}
         applyTheme(nextTheme);
       });
 
@@ -1079,7 +1457,7 @@
     })();
   </script>
 
-  <!-- Neon Orbit mini game -->
+  <!-- Firefly Grove mini game -->
   <script>
     (function () {
       const stage = document.getElementById("gameStage");
@@ -1098,20 +1476,95 @@
 
       const TAU = Math.PI * 2;
       const MAX_LIVES = 3;
+      const FONT = "'Fraunces', Georgia, serif";
       const rand = (a, b) => a + Math.random() * (b - a);
       const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
       let W = 1, H = 1, dpr = 1;
       let state = "menu"; // menu | play | paused | over
       let inView = true;
-      let bgStars = [];
-      let hue = 200;
-      let player, sparks, comets, particles, rings, texts, novas;
-      let score, combo, comboTimer, lives, time, cometTimer, novaTimer, level, shake, ambientTimer;
+      let clock = 0;
+      let motes = [];
+      const bgCanvas = document.createElement("canvas");
+      const bgCtx = bgCanvas.getContext("2d");
+      let player, flies, thorns, particles, rings, texts, blooms;
+      let score, combo, comboTimer, lives, time, thornTimer, bloomTimer, level, shake, ambientTimer;
       const keys = {};
 
       let best = 0;
-      try { best = parseInt(localStorage.getItem("neonOrbitBest"), 10) || 0; } catch (e) {}
+      try { best = parseInt(localStorage.getItem("fireflyGroveBest"), 10) || 0; } catch (e) {}
+
+      /* ---------- background ---------- */
+      function pine(b, x, base, h) {
+        const w = h * 0.34;
+        b.fillRect(x - w * 0.07, base - h * 0.14, w * 0.14, h * 0.16);
+        b.beginPath();
+        b.moveTo(x, base - h);
+        b.lineTo(x - w * 0.62, base - h * 0.45);
+        b.lineTo(x + w * 0.62, base - h * 0.45);
+        b.fill();
+        b.beginPath();
+        b.moveTo(x, base - h * 0.78);
+        b.lineTo(x - w, base - h * 0.1);
+        b.lineTo(x + w, base - h * 0.1);
+        b.fill();
+      }
+
+      function paintBackground() {
+        bgCanvas.width = canvas.width;
+        bgCanvas.height = canvas.height;
+        const b = bgCtx;
+        b.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const g = b.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, "#0a1611");
+        g.addColorStop(0.55, "#13261b");
+        g.addColorStop(1, "#1e3423");
+        b.fillStyle = g;
+        b.fillRect(0, 0, W, H);
+
+        const n = Math.round((W * H) / 7000);
+        for (let i = 0; i < n; i++) {
+          b.fillStyle = "rgba(255,244,214," + rand(0.15, 0.6).toFixed(2) + ")";
+          b.fillRect(rand(0, W), rand(0, H * 0.55), 1.3, 1.3);
+        }
+
+        const mx = W * 0.83, my = H * 0.19, mr = Math.max(14, Math.min(W, H) * 0.055);
+        const mg = b.createRadialGradient(mx, my, mr * 0.6, mx, my, mr * 6);
+        mg.addColorStop(0, "rgba(255,232,180,0.32)");
+        mg.addColorStop(1, "rgba(255,232,180,0)");
+        b.fillStyle = mg;
+        b.fillRect(0, 0, W, H);
+        b.fillStyle = "#fbefcf";
+        b.beginPath();
+        b.arc(mx, my, mr, 0, TAU);
+        b.fill();
+        b.fillStyle = "rgba(220,200,150,0.35)";
+        b.beginPath(); b.arc(mx - mr * 0.3, my - mr * 0.2, mr * 0.18, 0, TAU); b.fill();
+        b.beginPath(); b.arc(mx + mr * 0.25, my + mr * 0.3, mr * 0.12, 0, TAU); b.fill();
+
+        const layers = [
+          { c: "#1a3324", ground: 0.2, h: 0.42, gap: 0.3 },
+          { c: "#122619", ground: 0.13, h: 0.3, gap: 0.34 },
+          { c: "#0a1710", ground: 0.06, h: 0.2, gap: 0.42 }
+        ];
+        layers.forEach(function (L, i) {
+          b.fillStyle = L.c;
+          const off = rand(0, 10);
+          const gy = function (x) { return H - H * L.ground - Math.sin(x * 0.012 + off) * 6; };
+          b.beginPath();
+          b.moveTo(0, H);
+          for (let x = 0; x <= W + 20; x += 20) b.lineTo(x, gy(x));
+          b.lineTo(W, H);
+          b.fill();
+          let x = rand(-20, 20);
+          while (x < W + 30) {
+            const th = H * L.h * rand(0.55, 1.1);
+            pine(b, x, gy(x) + 4, th);
+            x += th * L.gap * rand(0.6, 1.5) + (i === 0 ? 10 : 0);
+          }
+        });
+      }
 
       function resize() {
         const r = stage.getBoundingClientRect();
@@ -1121,12 +1574,11 @@
         canvas.width = Math.round(W * dpr);
         canvas.height = Math.round(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.fillStyle = "#05060f";
-        ctx.fillRect(0, 0, W, H);
-        bgStars = [];
-        const n = Math.round((W * H) / 4500);
+        paintBackground();
+        motes = [];
+        const n = Math.max(18, Math.round((W * H) / 11000));
         for (let i = 0; i < n; i++) {
-          bgStars.push({ x: rand(0, W), y: rand(0, H), z: rand(0.2, 1), tw: rand(0, TAU) });
+          motes.push({ x: rand(0, W), y: rand(0, H), z: rand(0.3, 1), ph: rand(0, TAU), sp: rand(6, 18) });
         }
         if (player) {
           player.x = clamp(player.x, 0, W); player.y = clamp(player.y, 0, H);
@@ -1135,22 +1587,22 @@
       }
 
       function reset() {
-        player = { x: W / 2, y: H / 2, tx: W / 2, ty: H / 2, r: 11, inv: 0, trail: [] };
-        sparks = []; comets = []; particles = []; rings = []; texts = []; novas = [];
+        player = { x: W / 2, y: H / 2, tx: W / 2, ty: H / 2, r: 10, inv: 0, trail: [] };
+        flies = []; thorns = []; particles = []; rings = []; texts = []; blooms = [];
         score = 0; combo = 1; comboTimer = 0; lives = MAX_LIVES; time = 0;
-        cometTimer = 1.6; novaTimer = rand(10, 14); level = 1; shake = 0; ambientTimer = 0;
+        thornTimer = 1.6; bloomTimer = rand(10, 14); level = 1; shake = 0; ambientTimer = 0;
       }
 
       /* ---------- spawning ---------- */
-      function makeSpark() {
+      function makeFly() {
         let x, y, tries = 0;
         do {
-          x = rand(36, W - 36); y = rand(56, H - 36); tries++;
+          x = rand(36, W - 36); y = rand(56, H - 40); tries++;
         } while (tries < 12 && Math.hypot(x - player.x, y - player.y) < 110);
-        return { x, y, r: 9, hue: rand(160, 320), t: rand(0, TAU), born: 0 };
+        return { x, y, r: 8, hue: rand(62, 98), t: rand(0, TAU), born: 0, vx: rand(-22, 22), vy: rand(-18, 18) };
       }
 
-      function spawnComet() {
+      function spawnThorn() {
         const edge = Math.floor(Math.random() * 4);
         const m = 30;
         let x, y;
@@ -1160,16 +1612,20 @@
         else { x = -m; y = rand(0, H); }
         const tx = player.x + rand(-120, 120), ty = player.y + rand(-120, 120);
         const d = Math.hypot(tx - x, ty - y) || 1;
-        const speed = (130 + time * 3.2 + level * 8) * rand(0.8, 1.25) * Math.min(1, Math.max(W, H) / 900 + 0.35);
-        comets.push({ x, y, vx: (tx - x) / d * speed, vy: (ty - y) / d * speed, r: rand(7, 12), hue: rand(0, 32), age: 0 });
+        const speed = (125 + time * 3 + level * 8) * rand(0.8, 1.25) * Math.min(1, Math.max(W, H) / 900 + 0.35);
+        thorns.push({
+          x, y, vx: (tx - x) / d * speed, vy: (ty - y) / d * speed,
+          r: rand(9, 13), hue: rand(6, 26), age: 0, rot: rand(0, TAU), spin: rand(-7, 7)
+        });
       }
 
-      function burst(x, y, h, count, power, spread) {
+      function burst(x, y, h, count, power, spread, gravity) {
         for (let i = 0; i < count; i++) {
-          const a = rand(0, TAU), s = rand(0.25, 1) * (power || 260);
+          const a = rand(0, TAU), s = rand(0.25, 1) * (power || 220);
           particles.push({
             x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s,
-            life: rand(0.5, 1.1), max: 1.1, hue: h + rand(-(spread || 30), spread || 30), size: rand(1.5, 3.5)
+            life: rand(0.5, 1.2), max: 1.2, hue: h + rand(-(spread || 20), spread || 20),
+            size: rand(1.4, 3.2), g: gravity || 0
           });
         }
       }
@@ -1179,61 +1635,62 @@
       }
 
       function floatText(x, y, text, h, size) {
-        texts.push({ x, y, text, hue: h, life: 1.1, size: size || 16 });
+        texts.push({ x, y, text, hue: h, life: 1.15, size: size || 16 });
       }
 
       /* ---------- game events ---------- */
-      function collect(s) {
+      function collect(f) {
         const gain = 10 * combo;
         score += gain;
-        burst(s.x, s.y, s.hue, 22, 240);
-        ring(s.x, s.y, s.hue, 60);
-        floatText(s.x, s.y - 12, "+" + gain, s.hue, 14 + combo);
+        burst(f.x, f.y, f.hue, 20, 190);
+        ring(f.x, f.y, f.hue, 55, 2.5);
+        floatText(f.x, f.y - 14, "+" + gain, 48, 14 + combo);
         combo = Math.min(10, combo + 1);
         comboTimer = 2.4;
         const newLevel = 1 + Math.floor(score / 300);
         if (newLevel > level) {
           level = newLevel;
-          ring(player.x, player.y, 280, Math.max(W, H), 5);
-          floatText(W / 2, H / 2, "LEVEL " + level, 280, 34);
+          ring(player.x, player.y, 45, Math.max(W, H), 5);
+          floatText(W / 2, H / 2, "Level " + level, 45, 34);
         }
       }
 
       function hit() {
         lives--;
         player.inv = 1.6;
-        shake = 16;
+        shake = 14;
         combo = 1; comboTimer = 0;
-        burst(player.x, player.y, 350, 45, 320, 25);
-        ring(player.x, player.y, 0, 120, 4);
+        burst(player.x, player.y, 18, 40, 280, 14, 120);
+        ring(player.x, player.y, 10, 110, 4);
         if (lives <= 0) gameOver();
       }
 
-      function nova(n) {
-        ring(n.x, n.y, 48, Math.hypot(W, H), 8);
-        ring(n.x, n.y, 300, Math.hypot(W, H) * 0.8, 4);
-        burst(n.x, n.y, 48, 60, 420, 20);
+      function bloom(n) {
+        ring(n.x, n.y, 330, Math.hypot(W, H), 7);
+        ring(n.x, n.y, 48, Math.hypot(W, H) * 0.75, 4);
+        burst(n.x, n.y, 335, 50, 380, 18, 40);
         let bonus = 0;
-        comets.forEach(function (c) { burst(c.x, c.y, c.hue + 20, 14, 200); bonus += 15; });
-        comets = [];
+        thorns.forEach(function (c) { burst(c.x, c.y, 80, 12, 160, 20); bonus += 15; });
+        thorns = [];
         score += bonus;
-        floatText(n.x, n.y - 20, bonus ? "NOVA! +" + bonus : "NOVA!", 48, 26);
-        shake = Math.max(shake, 8);
+        floatText(n.x, n.y - 22, bonus ? "Moon bloom! +" + bonus : "Moon bloom!", 330, 24);
+        shake = Math.max(shake, 6);
       }
 
       function gameOver() {
         state = "over";
         stage.classList.remove("playing");
-        burst(player.x, player.y, hue, 120, 480, 180);
+        burst(player.x, player.y, 70, 110, 420, 40);
         const newBest = score > best;
         if (newBest) {
           best = score;
-          try { localStorage.setItem("neonOrbitBest", String(best)); } catch (e) {}
+          try { localStorage.setItem("fireflyGroveBest", String(best)); } catch (e) {}
         }
         showOverlay(
-          newBest ? "NEW RECORD!" : "GAME OVER",
-          "You scored " + score + " points and reached level " + level + "." + (newBest ? " That's your best yet!" : " Best: " + best + "."),
-          "PLAY AGAIN"
+          newBest ? "A new record!" : "The lantern dims",
+          "You gathered " + score + " points and reached level " + level + "." +
+            (newBest ? " Your brightest night yet!" : " Best: " + best + "."),
+          "Wander Again"
         );
       }
 
@@ -1250,15 +1707,15 @@
         state = "play";
         stage.classList.add("playing");
         overlay.classList.add("hidden");
-        ring(player.x, player.y, 190, 160, 4);
-        burst(player.x, player.y, 190, 40, 300, 60);
+        ring(player.x, player.y, 45, 150, 3);
+        burst(player.x, player.y, 50, 36, 240, 25);
       }
 
       function pause() {
         if (state !== "play") return;
         state = "paused";
         stage.classList.remove("playing");
-        showOverlay("PAUSED", "Take a breath. Your orb is waiting.", "RESUME");
+        showOverlay("Resting", "Your lantern waits quietly among the trees.", "Keep Going");
       }
 
       function resume() {
@@ -1275,7 +1732,7 @@
       function pointerMove(e) {
         if (!player) return;
         const r = canvas.getBoundingClientRect();
-        const off = e.pointerType === "touch" ? -46 : 0; // keep orb visible above the finger
+        const off = e.pointerType === "touch" ? -46 : 0; // keep the lantern visible above the finger
         player.tx = clamp(e.clientX - r.left, 0, W);
         player.ty = clamp(e.clientY - r.top + off, 0, H);
       }
@@ -1310,16 +1767,17 @@
 
       /* ---------- update ---------- */
       function updateCommon(dt) {
-        hue = (hue + dt * 45) % 360;
-        for (let i = 0; i < bgStars.length; i++) {
-          const s = bgStars[i];
-          s.y += s.z * 14 * dt;
-          s.tw += dt * 2;
-          if (s.y > H) { s.y = 0; s.x = rand(0, W); }
+        clock += dt;
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          m.y -= m.sp * dt;
+          m.x += Math.sin(m.ph + clock * 0.9) * 12 * dt;
+          if (m.y < -10) { m.y = H + 10; m.x = rand(0, W); }
         }
-        const drag = Math.pow(0.04, dt);
+        const drag = Math.pow(0.05, dt);
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
+          p.vy += p.g * dt;
           p.x += p.vx * dt; p.y += p.vy * dt;
           p.vx *= drag; p.vy *= drag;
           p.life -= dt;
@@ -1328,12 +1786,12 @@
         for (let i = rings.length - 1; i >= 0; i--) {
           const g = rings[i];
           g.r += (g.max - g.r) * (1 - Math.pow(0.02, dt));
-          g.life -= dt * 1.4;
+          g.life -= dt * 1.3;
           if (g.life <= 0) rings.splice(i, 1);
         }
         for (let i = texts.length - 1; i >= 0; i--) {
           const t = texts[i];
-          t.y -= 34 * dt;
+          t.y -= 32 * dt;
           t.life -= dt;
           if (t.life <= 0) texts.splice(i, 1);
         }
@@ -1343,11 +1801,10 @@
       function updateAmbient(dt) {
         updateCommon(dt);
         ambientTimer -= dt;
-        if (ambientTimer <= 0 && particles.length < 300) {
-          const x = rand(W * 0.1, W * 0.9), y = rand(H * 0.15, H * 0.85), h = rand(0, 360);
-          burst(x, y, h, 30, 200, 40);
-          ring(x, y, h, rand(40, 90), 2);
-          ambientTimer = rand(0.35, 0.9);
+        if (ambientTimer <= 0 && particles.length < 200) {
+          const x = rand(W * 0.08, W * 0.92), y = rand(H * 0.2, H * 0.85);
+          burst(x, y, rand(55, 95), 8, 60, 12);
+          ambientTimer = rand(0.2, 0.5);
         }
       }
 
@@ -1355,7 +1812,6 @@
         time += dt;
         updateCommon(dt);
 
-        // keyboard steering
         const kx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0);
         const ky = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0);
         if (kx || ky) {
@@ -1368,18 +1824,25 @@
         player.x += (player.tx - player.x) * f;
         player.y += (player.ty - player.y) * f;
         player.trail.push({ x: player.x, y: player.y });
-        if (player.trail.length > 24) player.trail.shift();
+        if (player.trail.length > 22) player.trail.shift();
         if (player.inv > 0) player.inv -= dt;
 
-        // stars
+        // fireflies
         const want = 4 + Math.min(3, level - 1);
-        while (sparks.length < want) sparks.push(makeSpark());
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const s = sparks[i];
-          s.t += dt; s.born = Math.min(1, s.born + dt * 3);
-          if (Math.hypot(s.x - player.x, s.y - player.y) < s.r + player.r + 4) {
+        while (flies.length < want) flies.push(makeFly());
+        for (let i = flies.length - 1; i >= 0; i--) {
+          const s = flies[i];
+          s.t += dt;
+          s.born = Math.min(1, s.born + dt * 2.5);
+          s.x += (s.vx + Math.sin(s.t * 1.7) * 18) * dt;
+          s.y += (s.vy + Math.cos(s.t * 1.3) * 14) * dt;
+          if (s.x < 24 || s.x > W - 24) s.vx *= -1;
+          if (s.y < 50 || s.y > H - 30) s.vy *= -1;
+          s.x = clamp(s.x, 20, W - 20);
+          s.y = clamp(s.y, 46, H - 26);
+          if (Math.hypot(s.x - player.x, s.y - player.y) < s.r + player.r + 5) {
             collect(s);
-            sparks.splice(i, 1);
+            flies.splice(i, 1);
           }
         }
 
@@ -1388,43 +1851,44 @@
           if (comboTimer <= 0) combo = 1;
         }
 
-        // comets
-        cometTimer -= dt;
-        if (cometTimer <= 0) {
-          spawnComet();
-          if (level >= 4 && Math.random() < 0.25) spawnComet();
-          cometTimer = Math.max(0.3, 1.25 - time * 0.014) * rand(0.6, 1.25);
+        // thorn leaves
+        thornTimer -= dt;
+        if (thornTimer <= 0) {
+          spawnThorn();
+          if (level >= 4 && Math.random() < 0.25) spawnThorn();
+          thornTimer = Math.max(0.3, 1.25 - time * 0.014) * rand(0.6, 1.25);
         }
-        for (let i = comets.length - 1; i >= 0; i--) {
-          const c = comets[i];
+        for (let i = thorns.length - 1; i >= 0; i--) {
+          const c = thorns[i];
           c.x += c.vx * dt; c.y += c.vy * dt; c.age += dt;
-          if (Math.random() < 0.6) {
-            particles.push({ x: c.x, y: c.y, vx: -c.vx * 0.1 + rand(-20, 20), vy: -c.vy * 0.1 + rand(-20, 20), life: 0.4, max: 0.5, hue: c.hue + 15, size: rand(1, 2.4) });
+          c.rot += c.spin * dt;
+          if (Math.random() < 0.3) {
+            particles.push({ x: c.x, y: c.y, vx: -c.vx * 0.08 + rand(-15, 15), vy: -c.vy * 0.08 + rand(-15, 15), life: 0.35, max: 0.45, hue: c.hue + 12, size: rand(1, 2), g: 0 });
           }
           if (c.age > 1 && (c.x < -150 || c.x > W + 150 || c.y < -150 || c.y > H + 150)) {
-            comets.splice(i, 1);
+            thorns.splice(i, 1);
             continue;
           }
-          if (player.inv <= 0 && Math.hypot(c.x - player.x, c.y - player.y) < c.r + player.r - 2) {
-            comets.splice(i, 1);
+          if (player.inv <= 0 && Math.hypot(c.x - player.x, c.y - player.y) < c.r * 0.8 + player.r) {
+            thorns.splice(i, 1);
             hit();
             if (state !== "play") return;
           }
         }
 
-        // nova power-up
-        novaTimer -= dt;
-        if (novaTimer <= 0) {
-          novas.push({ x: rand(50, W - 50), y: rand(70, H - 50), t: 0, life: 7 });
-          novaTimer = rand(14, 20);
+        // moon bloom power-up
+        bloomTimer -= dt;
+        if (bloomTimer <= 0) {
+          blooms.push({ x: rand(50, W - 50), y: rand(70, H - 60), t: 0, life: 7 });
+          bloomTimer = rand(14, 20);
         }
-        for (let i = novas.length - 1; i >= 0; i--) {
-          const n = novas[i];
+        for (let i = blooms.length - 1; i >= 0; i--) {
+          const n = blooms[i];
           n.t += dt;
-          if (n.t > n.life) { novas.splice(i, 1); continue; }
-          if (Math.hypot(n.x - player.x, n.y - player.y) < 16 + player.r) {
-            nova(n);
-            novas.splice(i, 1);
+          if (n.t > n.life) { blooms.splice(i, 1); continue; }
+          if (Math.hypot(n.x - player.x, n.y - player.y) < 18 + player.r) {
+            bloom(n);
+            blooms.splice(i, 1);
           }
         }
       }
@@ -1442,44 +1906,26 @@
         ctx.fill();
       }
 
-      function starShape(x, y, r, rot) {
-        ctx.beginPath();
-        for (let i = 0; i < 8; i++) {
-          const a = rot + (i * Math.PI) / 4;
-          const rr = i % 2 === 0 ? r : r * 0.38;
-          ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
-        }
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      function render(now) {
+      function render() {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.globalCompositeOperation = "source-over";
-        ctx.fillStyle = "rgba(5,6,15,0.34)";
-        ctx.fillRect(0, 0, W, H);
+        ctx.drawImage(bgCanvas, 0, 0, W, H);
 
         if (shake > 0 && !reduceMotion) ctx.translate(rand(-shake, shake) * 0.5, rand(-shake, shake) * 0.5);
 
         ctx.globalCompositeOperation = "lighter";
-        const t = now / 1000;
 
-        // nebula
-        glow(W * (0.3 + Math.sin(t * 0.13) * 0.1), H * 0.4, Math.max(W, H) * 0.45, (hue + 180) % 360, 0.035, 45);
-        glow(W * (0.72 + Math.cos(t * 0.11) * 0.1), H * 0.62, Math.max(W, H) * 0.4, hue, 0.03, 45);
-
-        // background stars
-        for (let i = 0; i < bgStars.length; i++) {
-          const s = bgStars[i];
-          const a = (0.35 + Math.sin(s.tw) * 0.25) * s.z;
-          ctx.fillStyle = "rgba(200,220,255," + a + ")";
-          ctx.fillRect(s.x, s.y, s.z * 1.8, s.z * 1.8);
+        // drifting motes
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          const a = (0.25 + Math.sin(m.ph + clock * 2) * 0.2) * m.z;
+          glow(m.x, m.y, 5 * m.z + 2, 55, a, 60);
         }
 
         // rings
         for (let i = 0; i < rings.length; i++) {
           const g = rings[i];
-          ctx.strokeStyle = "hsla(" + g.hue + ",100%,65%," + Math.max(0, g.life) * 0.8 + ")";
+          ctx.strokeStyle = "hsla(" + g.hue + ",90%,70%," + Math.max(0, g.life) * 0.7 + ")";
           ctx.lineWidth = g.w * g.life + 0.5;
           ctx.beginPath();
           ctx.arc(g.x, g.y, g.r, 0, TAU);
@@ -1487,77 +1933,102 @@
         }
 
         if (state !== "menu") {
-          // novas
-          for (let i = 0; i < novas.length; i++) {
-            const n = novas[i];
-            const blink = n.life - n.t < 2 && Math.floor(n.t * 8) % 2 === 0;
-            if (blink) continue;
-            const pulse = 1 + Math.sin(n.t * 6) * 0.15;
-            glow(n.x, n.y, 46 * pulse, 48, 0.55);
-            ctx.lineWidth = 2.5;
-            for (let k = 0; k < 3; k++) {
-              ctx.strokeStyle = "hsla(" + ((hue + k * 120) % 360) + ",100%,65%,0.85)";
+          // moon blooms
+          for (let i = 0; i < blooms.length; i++) {
+            const n = blooms[i];
+            if (n.life - n.t < 2 && Math.floor(n.t * 8) % 2 === 0) continue;
+            const pulse = 1 + Math.sin(n.t * 5) * 0.12;
+            glow(n.x, n.y, 48 * pulse, 330, 0.5, 70);
+            ctx.fillStyle = "hsla(335,90%,86%,0.85)";
+            for (let k = 0; k < 5; k++) {
+              const a = n.t * 0.8 + (k * TAU) / 5;
               ctx.beginPath();
-              ctx.arc(n.x, n.y, 18 + k * 4, n.t * (2 + k) + k, n.t * (2 + k) + k + Math.PI * 1.2);
-              ctx.stroke();
+              ctx.ellipse(n.x + Math.cos(a) * 9 * pulse, n.y + Math.sin(a) * 9 * pulse, 9 * pulse, 5 * pulse, a, 0, TAU);
+              ctx.fill();
             }
-            ctx.fillStyle = "#fff7cc";
-            starShape(n.x, n.y, 10 * pulse, n.t * 2);
+            ctx.fillStyle = "hsla(45,100%,72%,1)";
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 4 * pulse, 0, TAU);
+            ctx.fill();
           }
 
-          // stars to collect
-          for (let i = 0; i < sparks.length; i++) {
-            const s = sparks[i];
-            const sc = s.born * (1 + Math.sin(s.t * 4) * 0.15);
-            const h = (s.hue + hue * 0.3) % 360;
-            glow(s.x, s.y, 30 * sc, h, 0.6);
-            ctx.fillStyle = "hsla(" + h + ",100%,85%,1)";
-            starShape(s.x, s.y, s.r * 1.3 * sc, s.t * 1.5);
+          // fireflies
+          for (let i = 0; i < flies.length; i++) {
+            const s = flies[i];
+            const flick = 0.75 + Math.sin(s.t * 6) * 0.25;
+            const sc = s.born;
+            glow(s.x, s.y, 28 * sc * flick, s.hue, 0.6 * flick, 58);
+            ctx.fillStyle = "hsla(" + s.hue + ",100%,88%," + sc + ")";
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, 3.2 * sc, 0, TAU);
+            ctx.fill();
+            const wing = Math.abs(Math.sin(s.t * 22));
+            ctx.fillStyle = "rgba(230,245,220," + 0.28 * sc + ")";
+            ctx.beginPath();
+            ctx.ellipse(s.x - 4, s.y - 3, 4, 2 * wing + 0.5, -0.5, 0, TAU);
+            ctx.ellipse(s.x + 4, s.y - 3, 4, 2 * wing + 0.5, 0.5, 0, TAU);
+            ctx.fill();
           }
 
-          // comets
+          // thorn leaves
           ctx.lineCap = "round";
-          for (let i = 0; i < comets.length; i++) {
-            const c = comets[i];
+          for (let i = 0; i < thorns.length; i++) {
+            const c = thorns[i];
             const sp = Math.hypot(c.vx, c.vy) || 1;
-            const len = 60 + c.r * 3;
+            const len = 40 + c.r * 2;
             const ex = c.x - (c.vx / sp) * len, ey = c.y - (c.vy / sp) * len;
             const g = ctx.createLinearGradient(c.x, c.y, ex, ey);
-            g.addColorStop(0, "hsla(" + c.hue + ",100%,60%,0.9)");
-            g.addColorStop(1, "hsla(" + (c.hue + 30) + ",100%,50%,0)");
+            g.addColorStop(0, "hsla(" + c.hue + ",90%,55%,0.4)");
+            g.addColorStop(1, "hsla(" + c.hue + ",90%,45%,0)");
             ctx.strokeStyle = g;
-            ctx.lineWidth = c.r * 1.5;
+            ctx.lineWidth = c.r;
             ctx.beginPath();
             ctx.moveTo(c.x, c.y);
             ctx.lineTo(ex, ey);
             ctx.stroke();
-            glow(c.x, c.y, c.r * 3.2, c.hue, 0.75);
-            ctx.fillStyle = "#fff1e6";
+            glow(c.x, c.y, c.r * 2.6, c.hue, 0.4, 50);
+
+            ctx.save();
+            ctx.globalCompositeOperation = "source-over";
+            ctx.translate(c.x, c.y);
+            ctx.rotate(c.rot);
+            const L = c.r * 1.25, w = c.r * 0.6;
+            ctx.fillStyle = "hsl(" + c.hue + ",68%,46%)";
             ctx.beginPath();
-            ctx.arc(c.x, c.y, c.r * 0.55, 0, TAU);
+            ctx.moveTo(-L, 0);
+            ctx.quadraticCurveTo(0, -w * 1.6, L, 0);
+            ctx.quadraticCurveTo(0, w * 1.6, -L, 0);
             ctx.fill();
+            ctx.strokeStyle = "hsl(" + c.hue + ",60%,26%)";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(-L * 1.2, 0);
+            ctx.lineTo(L * 0.85, 0);
+            ctx.stroke();
+            ctx.restore();
           }
 
-          // player
+          // player lantern
           if (state !== "over") {
             const blink = player.inv > 0 && Math.floor(player.inv * 12) % 2 === 0;
+            const ph = 40 + Math.sin(clock * 2) * 8;
             const tr = player.trail;
             for (let i = 0; i < tr.length; i++) {
               const k = i / tr.length;
-              glow(tr[i].x, tr[i].y, player.r * 2.2 * k + 2, (hue + i * 9) % 360, 0.35 * k);
+              glow(tr[i].x, tr[i].y, player.r * 2 * k + 2, ph + i * 0.8, 0.3 * k, 58);
             }
             if (!blink) {
-              glow(player.x, player.y, player.r * 4.5, hue, 0.8);
-              ctx.fillStyle = "#ffffff";
+              glow(player.x, player.y, player.r * 5, ph, 0.8, 58);
+              ctx.fillStyle = "#fff6dc";
               ctx.beginPath();
-              ctx.arc(player.x, player.y, player.r * 0.7, 0, TAU);
+              ctx.arc(player.x, player.y, player.r * 0.65, 0, TAU);
               ctx.fill();
-              // combo halo
               if (combo > 1) {
-                ctx.strokeStyle = "hsla(" + ((hue + 120) % 360) + ",100%,70%," + clamp(comboTimer / 2.4, 0, 1) + ")";
+                const k = clamp(comboTimer / 2.4, 0, 1);
+                ctx.strokeStyle = "hsla(85,80%,70%," + k + ")";
                 ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.arc(player.x, player.y, player.r + 8, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(comboTimer / 2.4, 0, 1));
+                ctx.arc(player.x, player.y, player.r + 8, -Math.PI / 2, -Math.PI / 2 + TAU * k);
                 ctx.stroke();
               }
             }
@@ -1568,7 +2039,7 @@
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           const a = clamp(p.life / p.max, 0, 1);
-          ctx.fillStyle = "hsla(" + p.hue + ",100%,65%," + a + ")";
+          ctx.fillStyle = "hsla(" + p.hue + ",95%,68%," + a + ")";
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size * (0.5 + a), 0, TAU);
           ctx.fill();
@@ -1580,10 +2051,10 @@
         ctx.textBaseline = "middle";
         for (let i = 0; i < texts.length; i++) {
           const tx = texts[i];
-          ctx.font = "700 " + tx.size + "px 'Space Grotesk', sans-serif";
-          ctx.shadowColor = "hsla(" + tx.hue + ",100%,60%,0.9)";
+          ctx.font = "700 " + tx.size + "px " + FONT;
+          ctx.shadowColor = "hsla(" + tx.hue + ",100%,60%,0.85)";
           ctx.shadowBlur = 14;
-          ctx.fillStyle = "hsla(" + tx.hue + ",100%,85%," + clamp(tx.life, 0, 1) + ")";
+          ctx.fillStyle = "hsla(" + tx.hue + ",100%,88%," + clamp(tx.life, 0, 1) + ")";
           ctx.fillText(tx.text, tx.x, tx.y);
         }
         ctx.shadowBlur = 0;
@@ -1609,7 +2080,7 @@
         if (inView && !document.hidden) {
           if (state === "play") updatePlay(dt);
           else if (state !== "paused") updateAmbient(dt);
-          render(now);
+          render();
           updateHud();
         }
         requestAnimationFrame(frame);
