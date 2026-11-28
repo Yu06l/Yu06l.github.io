@@ -413,6 +413,184 @@
       margin-bottom: 0.9rem;
     }
 
+    /* Nav game link */
+    .nav-links a.nav-game {
+      font-weight: 700;
+      background: linear-gradient(90deg, #22d3ee, #a855f7, #f472b6, #22d3ee);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: neonShift 4s linear infinite;
+    }
+
+    .nav-links a.nav-game:hover {
+      color: transparent;
+      filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.6));
+    }
+
+    @keyframes neonShift {
+      to { background-position: 300% 0; }
+    }
+
+    /* Game */
+    .game-card {
+      padding: 0;
+      overflow: hidden;
+      border-color: rgba(168, 85, 247, 0.35);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.08), 0 20px 60px -20px rgba(168, 85, 247, 0.45);
+    }
+
+    .game-stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #05060f;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .game-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+
+    .game-stage.playing canvas {
+      touch-action: none;
+      cursor: none;
+    }
+
+    .game-hud {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      pointer-events: none;
+      font-family: "Space Grotesk", sans-serif;
+      color: #e0e7ff;
+      z-index: 2;
+    }
+
+    .hud-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hud-chip {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hud-chip b {
+      color: #67e8f9;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-lives {
+      color: #f472b6;
+      letter-spacing: 0.1em;
+    }
+
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.9rem;
+      padding: 1.5rem;
+      background: radial-gradient(ellipse at center, rgba(5, 6, 15, 0.35), rgba(5, 6, 15, 0.8));
+      color: #e0e7ff;
+      z-index: 3;
+      transition: opacity 0.3s ease;
+    }
+
+    .game-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .game-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      background: linear-gradient(90deg, #22d3ee, #a855f7, #f472b6, #facc15, #22d3ee);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: neonShift 5s linear infinite;
+      filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.55));
+    }
+
+    .game-msg {
+      max-width: 42ch;
+      color: #c7d2fe;
+      font-size: 0.98rem;
+    }
+
+    .game-keys {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .game-btn {
+      margin-top: 0.4rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 999px;
+      border: none;
+      font: 700 1rem "Space Grotesk", sans-serif;
+      letter-spacing: 0.06em;
+      color: #05060f;
+      background: linear-gradient(90deg, #22d3ee, #a855f7, #f472b6);
+      background-size: 200% 100%;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.6);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-position 0.4s ease;
+    }
+
+    .game-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      background-position: 100% 0;
+      box-shadow: 0 0 36px rgba(244, 114, 182, 0.75);
+    }
+
+    @media (max-width: 680px) {
+      .game-stage {
+        aspect-ratio: 4 / 5;
+      }
+      .hud-chip {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.55rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-links a.nav-game,
+      .game-title {
+        animation: none;
+      }
+    }
+
     /* Contact */
     .contact-card {
       display: flex;
@@ -550,6 +728,7 @@
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
+        <a href="#game" class="nav-game">Game</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -741,6 +920,37 @@
       </div>
     </section>
 
+    <section id="game" class="reveal">
+      <div class="section-header">
+        <h2 class="section-title">Neon Orbit</h2>
+        <span class="section-subtitle">A tiny arcade break: catch the stars, dodge the comets</span>
+      </div>
+      <div class="card game-card">
+        <div id="gameStage" class="game-stage">
+          <canvas id="gameCanvas" aria-label="Neon Orbit mini game"></canvas>
+          <div class="game-hud" aria-hidden="true">
+            <div class="hud-group">
+              <span class="hud-chip">Score <b id="hudScore">0</b></span>
+              <span class="hud-chip">Combo <b id="hudCombo">x1</b></span>
+            </div>
+            <div class="hud-group">
+              <span class="hud-chip">Best <b id="hudBest">0</b></span>
+              <span id="hudLives" class="hud-chip hud-lives">&hearts;&hearts;&hearts;</span>
+            </div>
+          </div>
+          <div id="gameOverlay" class="game-overlay">
+            <div id="gameTitle" class="game-title">NEON ORBIT</div>
+            <p id="gameMsg" class="game-msg">
+              Guide your glowing orb to catch stars and build up your combo. Dodge the comets,
+              and grab the golden nova to clear the whole screen.
+            </p>
+            <button id="gameStartBtn" type="button" class="game-btn">START GAME</button>
+            <span class="game-keys">Mouse / touch to move &middot; Arrow keys or WASD &middot; P to pause</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="reveal">
       <div class="card contact-card">
         <div>
@@ -866,6 +1076,548 @@
           el.classList.add("visible");
         });
       }
+    })();
+  </script>
+
+  <!-- Neon Orbit mini game -->
+  <script>
+    (function () {
+      const stage = document.getElementById("gameStage");
+      const canvas = document.getElementById("gameCanvas");
+      if (!stage || !canvas) return;
+      const ctx = canvas.getContext("2d");
+      const overlay = document.getElementById("gameOverlay");
+      const titleEl = document.getElementById("gameTitle");
+      const msgEl = document.getElementById("gameMsg");
+      const startBtn = document.getElementById("gameStartBtn");
+      const hudScore = document.getElementById("hudScore");
+      const hudCombo = document.getElementById("hudCombo");
+      const hudBest = document.getElementById("hudBest");
+      const hudLives = document.getElementById("hudLives");
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const TAU = Math.PI * 2;
+      const MAX_LIVES = 3;
+      const rand = (a, b) => a + Math.random() * (b - a);
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+      let W = 1, H = 1, dpr = 1;
+      let state = "menu"; // menu | play | paused | over
+      let inView = true;
+      let bgStars = [];
+      let hue = 200;
+      let player, sparks, comets, particles, rings, texts, novas;
+      let score, combo, comboTimer, lives, time, cometTimer, novaTimer, level, shake, ambientTimer;
+      const keys = {};
+
+      let best = 0;
+      try { best = parseInt(localStorage.getItem("neonOrbitBest"), 10) || 0; } catch (e) {}
+
+      function resize() {
+        const r = stage.getBoundingClientRect();
+        W = Math.max(1, r.width);
+        H = Math.max(1, r.height);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = "#05060f";
+        ctx.fillRect(0, 0, W, H);
+        bgStars = [];
+        const n = Math.round((W * H) / 4500);
+        for (let i = 0; i < n; i++) {
+          bgStars.push({ x: rand(0, W), y: rand(0, H), z: rand(0.2, 1), tw: rand(0, TAU) });
+        }
+        if (player) {
+          player.x = clamp(player.x, 0, W); player.y = clamp(player.y, 0, H);
+          player.tx = clamp(player.tx, 0, W); player.ty = clamp(player.ty, 0, H);
+        }
+      }
+
+      function reset() {
+        player = { x: W / 2, y: H / 2, tx: W / 2, ty: H / 2, r: 11, inv: 0, trail: [] };
+        sparks = []; comets = []; particles = []; rings = []; texts = []; novas = [];
+        score = 0; combo = 1; comboTimer = 0; lives = MAX_LIVES; time = 0;
+        cometTimer = 1.6; novaTimer = rand(10, 14); level = 1; shake = 0; ambientTimer = 0;
+      }
+
+      /* ---------- spawning ---------- */
+      function makeSpark() {
+        let x, y, tries = 0;
+        do {
+          x = rand(36, W - 36); y = rand(56, H - 36); tries++;
+        } while (tries < 12 && Math.hypot(x - player.x, y - player.y) < 110);
+        return { x, y, r: 9, hue: rand(160, 320), t: rand(0, TAU), born: 0 };
+      }
+
+      function spawnComet() {
+        const edge = Math.floor(Math.random() * 4);
+        const m = 30;
+        let x, y;
+        if (edge === 0) { x = rand(0, W); y = -m; }
+        else if (edge === 1) { x = W + m; y = rand(0, H); }
+        else if (edge === 2) { x = rand(0, W); y = H + m; }
+        else { x = -m; y = rand(0, H); }
+        const tx = player.x + rand(-120, 120), ty = player.y + rand(-120, 120);
+        const d = Math.hypot(tx - x, ty - y) || 1;
+        const speed = (130 + time * 3.2 + level * 8) * rand(0.8, 1.25) * Math.min(1, Math.max(W, H) / 900 + 0.35);
+        comets.push({ x, y, vx: (tx - x) / d * speed, vy: (ty - y) / d * speed, r: rand(7, 12), hue: rand(0, 32), age: 0 });
+      }
+
+      function burst(x, y, h, count, power, spread) {
+        for (let i = 0; i < count; i++) {
+          const a = rand(0, TAU), s = rand(0.25, 1) * (power || 260);
+          particles.push({
+            x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+            life: rand(0.5, 1.1), max: 1.1, hue: h + rand(-(spread || 30), spread || 30), size: rand(1.5, 3.5)
+          });
+        }
+      }
+
+      function ring(x, y, h, max, width) {
+        rings.push({ x, y, r: 4, max, hue: h, life: 1, w: width || 3 });
+      }
+
+      function floatText(x, y, text, h, size) {
+        texts.push({ x, y, text, hue: h, life: 1.1, size: size || 16 });
+      }
+
+      /* ---------- game events ---------- */
+      function collect(s) {
+        const gain = 10 * combo;
+        score += gain;
+        burst(s.x, s.y, s.hue, 22, 240);
+        ring(s.x, s.y, s.hue, 60);
+        floatText(s.x, s.y - 12, "+" + gain, s.hue, 14 + combo);
+        combo = Math.min(10, combo + 1);
+        comboTimer = 2.4;
+        const newLevel = 1 + Math.floor(score / 300);
+        if (newLevel > level) {
+          level = newLevel;
+          ring(player.x, player.y, 280, Math.max(W, H), 5);
+          floatText(W / 2, H / 2, "LEVEL " + level, 280, 34);
+        }
+      }
+
+      function hit() {
+        lives--;
+        player.inv = 1.6;
+        shake = 16;
+        combo = 1; comboTimer = 0;
+        burst(player.x, player.y, 350, 45, 320, 25);
+        ring(player.x, player.y, 0, 120, 4);
+        if (lives <= 0) gameOver();
+      }
+
+      function nova(n) {
+        ring(n.x, n.y, 48, Math.hypot(W, H), 8);
+        ring(n.x, n.y, 300, Math.hypot(W, H) * 0.8, 4);
+        burst(n.x, n.y, 48, 60, 420, 20);
+        let bonus = 0;
+        comets.forEach(function (c) { burst(c.x, c.y, c.hue + 20, 14, 200); bonus += 15; });
+        comets = [];
+        score += bonus;
+        floatText(n.x, n.y - 20, bonus ? "NOVA! +" + bonus : "NOVA!", 48, 26);
+        shake = Math.max(shake, 8);
+      }
+
+      function gameOver() {
+        state = "over";
+        stage.classList.remove("playing");
+        burst(player.x, player.y, hue, 120, 480, 180);
+        const newBest = score > best;
+        if (newBest) {
+          best = score;
+          try { localStorage.setItem("neonOrbitBest", String(best)); } catch (e) {}
+        }
+        showOverlay(
+          newBest ? "NEW RECORD!" : "GAME OVER",
+          "You scored " + score + " points and reached level " + level + "." + (newBest ? " That's your best yet!" : " Best: " + best + "."),
+          "PLAY AGAIN"
+        );
+      }
+
+      /* ---------- overlay / state ---------- */
+      function showOverlay(title, msg, btn) {
+        titleEl.textContent = title;
+        msgEl.textContent = msg;
+        startBtn.textContent = btn;
+        overlay.classList.remove("hidden");
+      }
+
+      function start() {
+        reset();
+        state = "play";
+        stage.classList.add("playing");
+        overlay.classList.add("hidden");
+        ring(player.x, player.y, 190, 160, 4);
+        burst(player.x, player.y, 190, 40, 300, 60);
+      }
+
+      function pause() {
+        if (state !== "play") return;
+        state = "paused";
+        stage.classList.remove("playing");
+        showOverlay("PAUSED", "Take a breath. Your orb is waiting.", "RESUME");
+      }
+
+      function resume() {
+        state = "play";
+        stage.classList.add("playing");
+        overlay.classList.add("hidden");
+      }
+
+      startBtn.addEventListener("click", function () {
+        if (state === "paused") resume(); else start();
+      });
+
+      /* ---------- input ---------- */
+      function pointerMove(e) {
+        if (!player) return;
+        const r = canvas.getBoundingClientRect();
+        const off = e.pointerType === "touch" ? -46 : 0; // keep orb visible above the finger
+        player.tx = clamp(e.clientX - r.left, 0, W);
+        player.ty = clamp(e.clientY - r.top + off, 0, H);
+      }
+      canvas.addEventListener("pointermove", pointerMove);
+      canvas.addEventListener("pointerdown", pointerMove);
+
+      window.addEventListener("keydown", function (e) {
+        const k = e.key.toLowerCase();
+        if ((k === "p" || k === "escape") && (state === "play" || state === "paused")) {
+          state === "play" ? pause() : resume();
+          return;
+        }
+        if (state !== "play") return;
+        if (["arrowup", "arrowdown", "arrowleft", "arrowright", " ", "w", "a", "s", "d"].indexOf(k) !== -1) {
+          keys[k] = true;
+          e.preventDefault();
+        }
+      });
+      window.addEventListener("keyup", function (e) { keys[e.key.toLowerCase()] = false; });
+
+      document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); });
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          inView = entries[0].isIntersecting;
+          if (!inView) pause();
+        }, { threshold: 0.05 }).observe(stage);
+      }
+
+      if ("ResizeObserver" in window) new ResizeObserver(resize).observe(stage);
+      else window.addEventListener("resize", resize);
+
+      /* ---------- update ---------- */
+      function updateCommon(dt) {
+        hue = (hue + dt * 45) % 360;
+        for (let i = 0; i < bgStars.length; i++) {
+          const s = bgStars[i];
+          s.y += s.z * 14 * dt;
+          s.tw += dt * 2;
+          if (s.y > H) { s.y = 0; s.x = rand(0, W); }
+        }
+        const drag = Math.pow(0.04, dt);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          p.vx *= drag; p.vy *= drag;
+          p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        for (let i = rings.length - 1; i >= 0; i--) {
+          const g = rings[i];
+          g.r += (g.max - g.r) * (1 - Math.pow(0.02, dt));
+          g.life -= dt * 1.4;
+          if (g.life <= 0) rings.splice(i, 1);
+        }
+        for (let i = texts.length - 1; i >= 0; i--) {
+          const t = texts[i];
+          t.y -= 34 * dt;
+          t.life -= dt;
+          if (t.life <= 0) texts.splice(i, 1);
+        }
+        shake = Math.max(0, shake - dt * 40);
+      }
+
+      function updateAmbient(dt) {
+        updateCommon(dt);
+        ambientTimer -= dt;
+        if (ambientTimer <= 0 && particles.length < 300) {
+          const x = rand(W * 0.1, W * 0.9), y = rand(H * 0.15, H * 0.85), h = rand(0, 360);
+          burst(x, y, h, 30, 200, 40);
+          ring(x, y, h, rand(40, 90), 2);
+          ambientTimer = rand(0.35, 0.9);
+        }
+      }
+
+      function updatePlay(dt) {
+        time += dt;
+        updateCommon(dt);
+
+        // keyboard steering
+        const kx = (keys.arrowright || keys.d ? 1 : 0) - (keys.arrowleft || keys.a ? 1 : 0);
+        const ky = (keys.arrowdown || keys.s ? 1 : 0) - (keys.arrowup || keys.w ? 1 : 0);
+        if (kx || ky) {
+          const l = Math.hypot(kx, ky);
+          player.tx = clamp(player.x + (kx / l) * 70, 0, W);
+          player.ty = clamp(player.y + (ky / l) * 70, 0, H);
+        }
+
+        const f = 1 - Math.pow(0.0008, dt);
+        player.x += (player.tx - player.x) * f;
+        player.y += (player.ty - player.y) * f;
+        player.trail.push({ x: player.x, y: player.y });
+        if (player.trail.length > 24) player.trail.shift();
+        if (player.inv > 0) player.inv -= dt;
+
+        // stars
+        const want = 4 + Math.min(3, level - 1);
+        while (sparks.length < want) sparks.push(makeSpark());
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.t += dt; s.born = Math.min(1, s.born + dt * 3);
+          if (Math.hypot(s.x - player.x, s.y - player.y) < s.r + player.r + 4) {
+            collect(s);
+            sparks.splice(i, 1);
+          }
+        }
+
+        if (comboTimer > 0) {
+          comboTimer -= dt;
+          if (comboTimer <= 0) combo = 1;
+        }
+
+        // comets
+        cometTimer -= dt;
+        if (cometTimer <= 0) {
+          spawnComet();
+          if (level >= 4 && Math.random() < 0.25) spawnComet();
+          cometTimer = Math.max(0.3, 1.25 - time * 0.014) * rand(0.6, 1.25);
+        }
+        for (let i = comets.length - 1; i >= 0; i--) {
+          const c = comets[i];
+          c.x += c.vx * dt; c.y += c.vy * dt; c.age += dt;
+          if (Math.random() < 0.6) {
+            particles.push({ x: c.x, y: c.y, vx: -c.vx * 0.1 + rand(-20, 20), vy: -c.vy * 0.1 + rand(-20, 20), life: 0.4, max: 0.5, hue: c.hue + 15, size: rand(1, 2.4) });
+          }
+          if (c.age > 1 && (c.x < -150 || c.x > W + 150 || c.y < -150 || c.y > H + 150)) {
+            comets.splice(i, 1);
+            continue;
+          }
+          if (player.inv <= 0 && Math.hypot(c.x - player.x, c.y - player.y) < c.r + player.r - 2) {
+            comets.splice(i, 1);
+            hit();
+            if (state !== "play") return;
+          }
+        }
+
+        // nova power-up
+        novaTimer -= dt;
+        if (novaTimer <= 0) {
+          novas.push({ x: rand(50, W - 50), y: rand(70, H - 50), t: 0, life: 7 });
+          novaTimer = rand(14, 20);
+        }
+        for (let i = novas.length - 1; i >= 0; i--) {
+          const n = novas[i];
+          n.t += dt;
+          if (n.t > n.life) { novas.splice(i, 1); continue; }
+          if (Math.hypot(n.x - player.x, n.y - player.y) < 16 + player.r) {
+            nova(n);
+            novas.splice(i, 1);
+          }
+        }
+      }
+
+      /* ---------- render ---------- */
+      function glow(x, y, r, h, a, l) {
+        l = l || 60;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, "hsla(" + h + ",100%," + (l + 25) + "%," + a + ")");
+        g.addColorStop(0.3, "hsla(" + h + ",100%," + l + "%," + a * 0.45 + ")");
+        g.addColorStop(1, "hsla(" + h + ",100%," + l + "%,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, TAU);
+        ctx.fill();
+      }
+
+      function starShape(x, y, r, rot) {
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const a = rot + (i * Math.PI) / 4;
+          const rr = i % 2 === 0 ? r : r * 0.38;
+          ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function render(now) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalCompositeOperation = "source-over";
+        ctx.fillStyle = "rgba(5,6,15,0.34)";
+        ctx.fillRect(0, 0, W, H);
+
+        if (shake > 0 && !reduceMotion) ctx.translate(rand(-shake, shake) * 0.5, rand(-shake, shake) * 0.5);
+
+        ctx.globalCompositeOperation = "lighter";
+        const t = now / 1000;
+
+        // nebula
+        glow(W * (0.3 + Math.sin(t * 0.13) * 0.1), H * 0.4, Math.max(W, H) * 0.45, (hue + 180) % 360, 0.035, 45);
+        glow(W * (0.72 + Math.cos(t * 0.11) * 0.1), H * 0.62, Math.max(W, H) * 0.4, hue, 0.03, 45);
+
+        // background stars
+        for (let i = 0; i < bgStars.length; i++) {
+          const s = bgStars[i];
+          const a = (0.35 + Math.sin(s.tw) * 0.25) * s.z;
+          ctx.fillStyle = "rgba(200,220,255," + a + ")";
+          ctx.fillRect(s.x, s.y, s.z * 1.8, s.z * 1.8);
+        }
+
+        // rings
+        for (let i = 0; i < rings.length; i++) {
+          const g = rings[i];
+          ctx.strokeStyle = "hsla(" + g.hue + ",100%,65%," + Math.max(0, g.life) * 0.8 + ")";
+          ctx.lineWidth = g.w * g.life + 0.5;
+          ctx.beginPath();
+          ctx.arc(g.x, g.y, g.r, 0, TAU);
+          ctx.stroke();
+        }
+
+        if (state !== "menu") {
+          // novas
+          for (let i = 0; i < novas.length; i++) {
+            const n = novas[i];
+            const blink = n.life - n.t < 2 && Math.floor(n.t * 8) % 2 === 0;
+            if (blink) continue;
+            const pulse = 1 + Math.sin(n.t * 6) * 0.15;
+            glow(n.x, n.y, 46 * pulse, 48, 0.55);
+            ctx.lineWidth = 2.5;
+            for (let k = 0; k < 3; k++) {
+              ctx.strokeStyle = "hsla(" + ((hue + k * 120) % 360) + ",100%,65%,0.85)";
+              ctx.beginPath();
+              ctx.arc(n.x, n.y, 18 + k * 4, n.t * (2 + k) + k, n.t * (2 + k) + k + Math.PI * 1.2);
+              ctx.stroke();
+            }
+            ctx.fillStyle = "#fff7cc";
+            starShape(n.x, n.y, 10 * pulse, n.t * 2);
+          }
+
+          // stars to collect
+          for (let i = 0; i < sparks.length; i++) {
+            const s = sparks[i];
+            const sc = s.born * (1 + Math.sin(s.t * 4) * 0.15);
+            const h = (s.hue + hue * 0.3) % 360;
+            glow(s.x, s.y, 30 * sc, h, 0.6);
+            ctx.fillStyle = "hsla(" + h + ",100%,85%,1)";
+            starShape(s.x, s.y, s.r * 1.3 * sc, s.t * 1.5);
+          }
+
+          // comets
+          ctx.lineCap = "round";
+          for (let i = 0; i < comets.length; i++) {
+            const c = comets[i];
+            const sp = Math.hypot(c.vx, c.vy) || 1;
+            const len = 60 + c.r * 3;
+            const ex = c.x - (c.vx / sp) * len, ey = c.y - (c.vy / sp) * len;
+            const g = ctx.createLinearGradient(c.x, c.y, ex, ey);
+            g.addColorStop(0, "hsla(" + c.hue + ",100%,60%,0.9)");
+            g.addColorStop(1, "hsla(" + (c.hue + 30) + ",100%,50%,0)");
+            ctx.strokeStyle = g;
+            ctx.lineWidth = c.r * 1.5;
+            ctx.beginPath();
+            ctx.moveTo(c.x, c.y);
+            ctx.lineTo(ex, ey);
+            ctx.stroke();
+            glow(c.x, c.y, c.r * 3.2, c.hue, 0.75);
+            ctx.fillStyle = "#fff1e6";
+            ctx.beginPath();
+            ctx.arc(c.x, c.y, c.r * 0.55, 0, TAU);
+            ctx.fill();
+          }
+
+          // player
+          if (state !== "over") {
+            const blink = player.inv > 0 && Math.floor(player.inv * 12) % 2 === 0;
+            const tr = player.trail;
+            for (let i = 0; i < tr.length; i++) {
+              const k = i / tr.length;
+              glow(tr[i].x, tr[i].y, player.r * 2.2 * k + 2, (hue + i * 9) % 360, 0.35 * k);
+            }
+            if (!blink) {
+              glow(player.x, player.y, player.r * 4.5, hue, 0.8);
+              ctx.fillStyle = "#ffffff";
+              ctx.beginPath();
+              ctx.arc(player.x, player.y, player.r * 0.7, 0, TAU);
+              ctx.fill();
+              // combo halo
+              if (combo > 1) {
+                ctx.strokeStyle = "hsla(" + ((hue + 120) % 360) + ",100%,70%," + clamp(comboTimer / 2.4, 0, 1) + ")";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(player.x, player.y, player.r + 8, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(comboTimer / 2.4, 0, 1));
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        // particles
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const a = clamp(p.life / p.max, 0, 1);
+          ctx.fillStyle = "hsla(" + p.hue + ",100%,65%," + a + ")";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * (0.5 + a), 0, TAU);
+          ctx.fill();
+        }
+
+        // floating text
+        ctx.globalCompositeOperation = "source-over";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        for (let i = 0; i < texts.length; i++) {
+          const tx = texts[i];
+          ctx.font = "700 " + tx.size + "px 'Space Grotesk', sans-serif";
+          ctx.shadowColor = "hsla(" + tx.hue + ",100%,60%,0.9)";
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = "hsla(" + tx.hue + ",100%,85%," + clamp(tx.life, 0, 1) + ")";
+          ctx.fillText(tx.text, tx.x, tx.y);
+        }
+        ctx.shadowBlur = 0;
+      }
+
+      /* ---------- HUD ---------- */
+      const hudCache = {};
+      function setHud(el, key, val) {
+        if (hudCache[key] !== val) { hudCache[key] = val; el.textContent = val; }
+      }
+      function updateHud() {
+        setHud(hudScore, "s", String(score));
+        setHud(hudCombo, "c", "x" + combo);
+        setHud(hudBest, "b", String(Math.max(best, score)));
+        setHud(hudLives, "l", "♥".repeat(Math.max(0, lives)) + "♡".repeat(MAX_LIVES - Math.max(0, lives)));
+      }
+
+      /* ---------- loop ---------- */
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        if (inView && !document.hidden) {
+          if (state === "play") updatePlay(dt);
+          else if (state !== "paused") updateAmbient(dt);
+          render(now);
+          updateHud();
+        }
+        requestAnimationFrame(frame);
+      }
+
+      resize();
+      reset();
+      requestAnimationFrame(frame);
     })();
   </script>
 </body>
